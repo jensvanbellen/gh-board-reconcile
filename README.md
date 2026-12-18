@@ -48,14 +48,17 @@ e.g. in `~/.claude/CLAUDE.md`:
 Team board for /gh-board-reconcile: https://github.com/orgs/my-org/projects/1
 ```
 
-It flags four kinds of gap:
+It flags these gaps:
 
 | Gap | Meaning |
 |-----|---------|
-| Untracked shipped work | Merged PR with no board item and no closing issue |
-| Stale status | Work merged, board still says In Progress / Todo |
-| Stalled item | In Progress past its end date, no recent activity |
-| Orphan item | Linked issue/PR closed but item never moved, or links to nothing |
+| Untracked shipped work | Merged PR with no board item, no closing issue and no referenced issue, grouped per effort |
+| Stale status | Issue closed or work merged, board still in a live column |
+| Checklist drift | Open tracking issue whose unchecked boxes are delivered by merged PRs |
+| Status that contradicts activity | On Hold or Backlog while PRs for it keep merging |
+| Stalled item | In Progress past its end date, or no recent activity |
+| Missing team fields | Your live items with an empty planning field, such as Workstream |
+| Board-wide closed-but-live count | Closed items still in live columns across the board, with the root cause (usually a disabled "Item closed" workflow) |
 
 ## Design decisions
 
